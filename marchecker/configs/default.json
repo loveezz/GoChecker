@@ -1,0 +1,30 @@
+{
+  "appearance": {
+    "theme": "light",
+    "windowOpacity": 100,
+    "reducedMotion": false,
+    "sidebarCollapsed": false
+  },
+  "performance": {
+    "workerCount": 4,
+    "maxFileSizeMB": 50,
+    "maxRecordsPerFile": 250000,
+    "bufferSizeKB": 128,
+    "autoSaveResults": true,
+    "memoryLimitMB": 512
+  },
+  "security": {
+    "maskingLevel": "standard",
+    "historyRetentionDays": 90,
+    "cleanTempOnExit": true,
+    "allowedSourceRoots": [],
+    "restrictToAllowedRoots": false
+  },
+  "general": {
+    "language": "en",
+    "autoCheckUpdates": false,
+    "launchAtStartup": false,
+    "resultsBaseDir": "",
+    "version": "1.0.0"
+  }
+}

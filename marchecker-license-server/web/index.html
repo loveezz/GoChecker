@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Marchecker — License Admin</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div id="login-view" class="auth-shell">
+      <form id="login-form" class="card auth-card">
+        <div class="brand">
+          <div class="logo">M</div>
+          <div>
+            <h1>MARCHECKER</h1>
+            <p class="muted">License Server Admin Panel</p>
+          </div>
+        </div>
+        <label>
+          Username
+          <input id="login-user" type="text" autocomplete="username" required />
+        </label>
+        <label>
+          Password
+          <input id="login-pass" type="password" autocomplete="current-password" required />
+        </label>
+        <div id="login-err" class="error hidden"></div>
+        <button type="submit" class="btn-primary">Sign in</button>
+      </form>
+    </div>
+
+    <div id="app-view" class="app hidden">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="logo">M</div>
+          <div>
+            <h1>MARCHECKER</h1>
+            <p class="muted">License Admin</p>
+          </div>
+        </div>
+        <nav class="nav">
+          <button class="nav-btn active" data-tab="licenses">Licenses</button>
+          <button class="nav-btn" data-tab="audit">Audit log</button>
+          <button class="nav-btn hidden" id="nav-users" data-tab="users">Admin users</button>
+        </nav>
+        <div class="sidebar-foot">
+          <div id="whoami" class="small"></div>
+          <div id="key-id" class="mono muted tiny"></div>
+          <button id="logout-btn" class="btn-secondary full">Sign out</button>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <h2 id="page-title">Licenses</h2>
+          <div class="topbar-actions">
+            <button id="refresh-btn" class="btn-secondary">Refresh</button>
+            <button id="create-btn" class="btn-primary">+ Create license(s)</button>
+          </div>
+        </header>
+
+        <section id="stats-row" class="stats-grid"></section>
+
+        <section id="tab-licenses" class="panel">
+          <div class="toolbar">
+            <input id="search-input" type="text" placeholder="Search prefix, email, or notes..." />
+            <select id="status-filter">
+              <option value="all">All statuses</option>
+              <option value="active">Active</option>
+              <option value="pending">Pending</option>
+              <option value="expired">Expired</option>
+              <option value="blocked">Blocked</option>
+              <option value="revoked">Revoked</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Key</th>
+                  <th>Type</th>
+                  <th>Status</th>
+                  <th>Devices</th>
+                  <th>Expires</th>
+                  <th>Customer / Notes</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="licenses-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="tab-audit" class="panel hidden">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Time</th>
+                  <th>Action</th>
+                  <th>Actor</th>
+                  <th>License</th>
+                  <th>Device</th>
+                  <th>IP</th>
+                  <th>Result</th>
+                </tr>
+              </thead>
+              <tbody id="audit-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="tab-users" class="panel hidden">
+          <div class="toolbar">
+            <span class="muted small">Role-based access control (superadmin / admin / viewer)</span>
+            <button id="add-user-btn" class="btn-primary">+ Add admin</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Username</th>
+                  <th>Role</th>
+                  <th>Created</th>
+                  <th>Last login</th>
+                </tr>
+              </thead>
+              <tbody id="users-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="modal-backdrop" class="modal-backdrop hidden">
+      <div class="modal card" id="modal-content"></div>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

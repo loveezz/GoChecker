@@ -1,0 +1,20 @@
+{
+  "$schema": "https://wails.io/schemas/config.v2.json",
+  "name": "marchecker",
+  "outputfilename": "marchecker",
+  "frontend:install": "npm install",
+  "frontend:build": "npm run build",
+  "frontend:dev:watcher": "npm run dev",
+  "frontend:dev:serverUrl": "auto",
+  "author": {
+    "name": "Marchecker",
+    "email": "local@marchecker.app"
+  },
+  "info": {
+    "companyName": "Marchecker",
+    "productName": "Marchecker",
+    "productVersion": "1.0.0",
+    "copyright": "Copyright © 2026 Marchecker",
+    "comments": "Local cookie analyzer, sorter and session manager"
+  }
+}
